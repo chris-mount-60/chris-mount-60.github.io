@@ -1,0 +1,26 @@
+<button class="sea-toy" id="sea-serpent" type="button" aria-label="Release a sticky sea serpent">
+  <svg viewBox="0 0 330 80" width="330" height="80" aria-hidden="true">
+    <path id="serpent-water" fill="none" stroke="#2f6f9f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="serpent-body" fill="none" stroke="#3d7a3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="serpent-head" visibility="hidden">
+      <path d="M0,-6 L7,0 L0,6 L-7,0 Z" fill="#2e5e2c"/>
+      <circle cx="-1" cy="-2" r="1.1" fill="#c0392b"/>
+      <circle cx="2.5" cy="-2" r="1.1" fill="#c0392b"/>
+    </g>
+    <g class="sea-boat" stroke="#8a634d" stroke-width="1.6" stroke-linecap="round">
+      <line x1="303" y1="60" x2="303" y2="16"/>
+      <path d="M305,18 L305,56 L324,52 Z" fill="#f8f0e3" stroke-width="1"/>
+      <path d="M278,60 A20,20 0 0 0 318,60 Z" fill="#8a634d" stroke="none"/>
+      <g id="sea-sailor">
+        <circle cx="289" cy="33" r="4.2" fill="#8a634d" stroke="none"/>
+        <line x1="289" y1="37" x2="289" y2="49"/>
+        <line x1="289" y1="49" x2="285" y2="60"/>
+        <line x1="289" y1="49" x2="293" y2="60"/>
+        <polyline points="289,41 283,37 285,31" fill="none"/>
+        <line x1="289" y1="41" x2="294" y2="47"/>
+      </g>
+    </g>
+  </svg>
+</button>
+<span id="sea-serpent-status" class="sr-only" role="status"></span>
+<script src="{{ '/assets/js/sea-serpent.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

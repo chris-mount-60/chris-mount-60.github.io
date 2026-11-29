@@ -57,6 +57,8 @@
   .page__content p { max-width: 70ch; }
 }
 .mount-profile {
+  position: relative;
+  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(6rem, 11rem) 1fr;
   align-items: center;
@@ -64,12 +66,15 @@
   padding: 1.5rem 0;
   margin-bottom: 1.5rem;
   border-block: 1px solid var(--global-border-color);
+  .portrait-frame {
+    --frame-edge: clamp(10px, 1.1vw, 16px);
+    box-sizing: border-box;
+  }
   .portrait-space {
     display: block;
     width: 100%;
     height: auto;
     margin: 0;
-    border: 1px solid var(--global-border-color);
   }
   .academic-role { font-weight: 650; }
   .contact-block p { margin: 0 0 .65rem; }
@@ -78,70 +83,71 @@
   .mount-profile { grid-template-columns: minmax(5.5rem, 28%) 1fr; }
   .mount-profile .contact-block { font-size: 1rem; }
 }
+// The sea serpent on the home page: a boat on the line below the contact details, at the right.
+.sea-toy {
+  position: absolute;
+  right: 0;
+  bottom: -14.5px;           // puts the waterline of the drawing on the line
+  width: 330px;
+  height: 80px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  svg { display: block; overflow: visible; }
+  &:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 2px; }
+  #sea-sailor {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform .9s ease-in, opacity .9s ease-in;
+  }
+  #sea-sailor.lost { transform: translate(-6px, 16px) rotate(-80deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sea-toy #sea-sailor { transition: none; } }
+// Where the drawing would run into the contact details, leave it out.
+@container (max-width: 48rem) { .sea-toy { display: none; } }
 .mount-bibliography li { margin-bottom: .85rem; }
-.mount-portfolio .masthead--landscape .masthead__inner-wrap {
-  padding-block: 0;
-  padding-right: 0;
-  &::after { content: none; }
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.masthead--landscape .masthead__menu {
-  flex: 1;
-  min-width: 0;
-}
-.masthead--landscape .greedy-nav { min-width: 0; }
-.masthead--landscape,
-.mount-landscape-sill {
-  --plot-width: clamp(5.4rem, 21.6vw, 19.8rem);
+// A wooden picture frame: vertical grain on the side rails, horizontal grain on the top and bottom rails, which
+// meet the sides in miter joints. Used for the mountain ridge on the Research page and the portrait on the home page.
+.wood-frame {
   --frame-edge: clamp(8px, .85vw, 12px);
-  --ridge-width: calc(var(--frame-edge) + var(--plot-width));
   --wood: #96704f;
   --wood-grain: #694831;
   --grain-stops: var(--wood) 0 2px, #835d40 2px 3px,
     var(--wood) 3px 5px, var(--wood-grain) 5px 6px,
     #aa8160 6px 8px, var(--wood) 8px 11px, #755238 11px 12px;
-  --vertical-grain: repeating-linear-gradient(90deg, var(--grain-stops));
-}
-.masthead--landscape::after {
-  left: 0;
-  right: var(--ridge-width);
-  width: auto;
-}
-.mount-landscape-frame {
-  align-self: flex-end;
-  flex: 0 0 var(--ridge-width);
-  padding-left: var(--frame-edge);
-  background: var(--vertical-grain);
-}
-.mount-landscape-sill {
-  position: sticky;
-  top: var(--masthead-offset, #{$masthead-height});
-  z-index: 19;
-  margin-left: auto;
-  width: var(--ridge-width);
-  height: var(--frame-edge);
-  background: repeating-linear-gradient(0deg, var(--grain-stops));
+  position: relative;
+  padding: var(--frame-edge);
+  background: repeating-linear-gradient(90deg, var(--grain-stops));
 
-  // Continue the left rail into the corner up to the miter joint.
   &::before,
   &::after {
     content: "";
     position: absolute;
-    inset: 0 auto 0 0;
-    width: var(--frame-edge);
+    left: 0;
+    right: 0;
+    height: var(--frame-edge);
+    background: repeating-linear-gradient(0deg, var(--grain-stops));
+    pointer-events: none;
   }
   &::before {
-    background: var(--vertical-grain);
-    clip-path: polygon(0 0, 100% 0, 0 100%);
+    top: 0;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--frame-edge)) 100%, var(--frame-edge) 100%);
   }
   &::after {
-    background: linear-gradient(135deg, transparent calc(50% - .7px),
-      #61412b 50%, transparent calc(50% + .7px));
+    bottom: 0;
+    clip-path: polygon(var(--frame-edge) 0, calc(100% - var(--frame-edge)) 0, 100% 100%, 0 100%);
   }
 }
-.masthead--landscape .mount-landscape {
+// The mountain ridge on the Research page, in the page body below the header.
+.mount-landscape-frame {
+  --plot-width: clamp(12rem, 34vw, 19.8rem);
+  flex: 0 0 auto;
+  box-sizing: content-box;
+  width: var(--plot-width);
+}
+.mount-landscape-frame .mount-landscape {
   display: block;
   position: relative;
   width: 100%;
@@ -157,18 +163,22 @@
   img { object-fit: cover; border-radius: 0; }
   &:focus-visible { outline: 3px solid #6753a2; outline-offset: 4px; }
 }
+// The Research page's title and links on the left, the framed ridge on the right.
+.research-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  .page__title { margin-top: 0; }
+  .research-links { margin-bottom: 0; }
+}
 .research-links {
   display: flex;
   flex-wrap: wrap;
   gap: .6rem 1.5rem;
   margin-bottom: 2rem;
-}
-@media (max-width: 36rem) {
-  .masthead--landscape .masthead__inner-wrap { gap: .5rem; }
-  .masthead--landscape .masthead__menu-item--lg {
-    padding-right: .25rem;
-    > a { max-width: 8rem; white-space: normal; font-size: .9rem; }
-  }
 }
 .courses-heading {
   position: relative;

@@ -4,16 +4,22 @@ title: "Research"
 permalink: /research/
 author_profile: false
 portfolio_page: true
-research_landscape: true
+hide_page_title: true
 redirect_from:
   - /publications/
 ---
 
+<div class="research-top">
+<div class="research-top__text">
+<h1 class="page__title">Research</h1>
 <nav class="research-links" aria-label="Research pages">
   <a href="{{ '/research/statement/' | relative_url }}">Research statement</a>
   <a href="{{ '/talks/' | relative_url }}">Presentations</a>
   <a href="{{ '/projects/' | relative_url }}">Projects</a>
 </nav>
+</div>
+{% include research-landscape.html %}
+</div>
 
 <h2 id="research-in-progress">Papers and research in progress</h2>
 <ul class="mount-bibliography">
