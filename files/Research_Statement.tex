@@ -61,16 +61,20 @@ intermediate time in this segment, we first draw its local time there and then i
 position conditional on that draw. This gives exact samples without discretizing the path.
 
 \newpage
-My next goal is to extend these methods to systems of particles that interact when they meet. For two particles on a line, their separation records when they are in contact, while their center of mass records where the pair moves during contact. With three particles, the geometry of the collision set becomes part of the problem. To see it, write the positions in increasing order and consider configurations in a bounded spatial window \([a,b]\). The ordered configurations form the tetrahedron
+I am extending this construction to two particles that interact when they meet. 
+Suppose we observe both particles at two times and find them apart on both occasions. 
+What is the probability that they met between observations, and how long did they spend together? 
+In the model I study, the distance between the particles, divided by \(\sqrt{2}\), 
+is sticky reflected Brownian motion. Its local time determines their time in contact. 
+The particles’ midpoint also contains information about contact. When the midpoint diffuses 
+at different rates during contact and separation, the variance of its displacement depends on how 
+long the particles spent together. I am using these two coordinates to construct a sampler for the 
+pair given its observed positions.
 
-\[
-a\leq x_1\leq x_2\leq x_3\leq b.
-\]
-
-The two collision faces, \(x_1=x_2\) and \(x_2=x_3\), are triangles. Their common edge, \(x_1=x_2=x_3\), represents triple contact. I plan to study the motion on these lower-dimensional simplices, beginning with the joint law of the time spent on the common edge and the time spent on the collision faces away from that edge. These quantities distinguish time spent together by all three particles from time spent together by exactly two. A longer-term goal is to sample a three-particle bridge conditional on those occupation times.
-
-My early discussions with Dr Fatkullin about coalescing and annihilating particles led me to Richard Arratia's work. The connection between coalescing random walks and the classical voter model drew me to the question of how an individual voter's memory affects the chances that a given opinion prevails. One example of an investigation of this problem could begin on a finite complete graph with two opinions, A and B. Each voter has an independent rate-one Poisson clock. When the clock rings, the voter hears the opinion of a uniformly chosen neighbor. A voter switches after hearing the opposing opinion twice in succession. Switching or hearing one's own opinion resets the count.
-
-Suppose the population is evenly divided. Let \(u\) and \(v\) be the numbers of A and B supporters, respectively, who are one contrary encounter away from switching. My first objective would be to determine how the probability of eventual consensus on A depends on \((u,v)\). This would give a way to quantify how much the inclination towards either opinion can vary among populations that may otherwise look identical in a poll.
-
+With three particles, my first question begins when two of them meet and the third lies to their right. 
+When does the third particle first reach either member of the pair? The pair can separate before 
+that encounter. Until the encounter, the rightmost member of the pair gives a moving boundary for the 
+third particle. My first objective is to determine the law of this encounter time using the two-particle
+ process. In the longer term, I would like to determine the joint law of the time all three particles 
+ spend together and the time exactly two spend together, given their initial and final positions.
 \end{document}
