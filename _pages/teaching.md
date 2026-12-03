@@ -6,9 +6,11 @@ author_profile: false
 portfolio_page: true
 ---
 
-## Teaching philosophy
+## Teaching statement
 
-[Read my teaching philosophy.](/teaching/philosophy/)
+[Read my teaching statement.](/teaching/statement/)
+
+<p><a href="{{ '/teaching/projects/' | relative_url }}" class="btn btn--primary">Go to teaching projects</a></p>
 
 <div class="courses-heading">
   <h2 id="courses-taught">Courses taught</h2>
