@@ -10,7 +10,7 @@ portfolio_page: true
 
 [Read my teaching statement.](/teaching/statement/)
 
-<p><a href="{{ '/teaching/projects/' | relative_url }}" class="btn btn--primary">Go to teaching projects</a></p>
+[Go to teaching projects.](/teaching/projects/)
 
 <div class="courses-heading">
   <h2 id="courses-taught">Courses taught</h2>
